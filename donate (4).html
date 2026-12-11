@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سند — التبرع</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- الهيدر -->
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><i></i> سند.</a>
+      <nav class="nav" id="nav"></nav>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <div class="steps-bar">
+    <span class="on"><span class="dot">1</span>المبلغ</span><hr>
+    <span><span class="dot">2</span>الدفع</span><hr>
+    <span><span class="dot">3</span>التأكيد</span>
+  </div>
+  <div class="donate-layout">
+    <div>
+      <div class="panel">
+        <h3>تبرعك</h3>
+        <div class="field"><label>الحالة</label><select id="caseSelect"></select></div>
+        <div class="amounts" style="grid-template-columns:repeat(4,1fr)">
+          <button class="amount" data-v="250">250 ج.م<small>1% من الحالة</small></button>
+          <button class="amount" data-v="500">500 ج.م<small>2% من الحالة</small></button>
+          <button class="amount" data-v="1000">1,000 ج.م<small>4% من الحالة</small></button>
+          <button class="amount" data-v="2500">2,500 ج.م<small>10% من الحالة</small></button>
+        </div>
+        <div class="field"><label>أو أدخل مبلغاً آخر (ج.م)</label><input type="number" id="amountInput" min="20"></div>
+        <label class="toggle"><input type="checkbox" id="fee" checked> أتحمّل رسوم التحويل 2.5% ليصل المبلغ كاملاً إلى الحالة</label>
+      </div>
+      <div class="panel">
+        <h3>بياناتك</h3>
+        <div class="field"><label>الاسم بالكامل</label><input type="text" id="name" value="ندى عبد العزيز"></div>
+        <div class="field"><label>البريد الإلكتروني</label><input type="email" id="email" value="nada.a@example.com"></div>
+        <label class="toggle"><input type="checkbox" checked> أظهر اسمي في صفحة الحالة</label>
+        <label class="toggle"><input type="checkbox" checked> أرسل لي تحديثات عن هذه الحالة</label>
+      </div>
+    </div>
+    <aside class="donate-box">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+        <div class="avatar" style="height:48px;width:48px;font-size:1.1rem;border-radius:10px" id="sumInitials"></div>
+        <b id="sumCase" style="font-size:.9rem"></b>
+      </div>
+      <div class="sum-row"><span>التبرع</span><b id="sumDonation"></b></div>
+      <div class="sum-row"><span>رسوم التحويل (تتحمّلها أنت)</span><b id="sumFee"></b></div>
+      <div class="sum-row sum-total"><span>الإجمالي المحصّل</span><strong id="sumTotal"></strong></div>
+      <p class="error" id="error"></p>
+      <button class="btn btn-gold btn-block" id="payBtn">المتابعة إلى الدفع</button>
+      <div class="note">يصل مبلغ تبرعك كاملاً إلى الحالة. بياناتك تُستخدم للإيصال فقط.</div>
+    </aside>
+  </div>
+  <div class="footer"><b>سند</b> — منصة عطاء موثّق</div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/donate.js"></script>
+</body>
+</html>

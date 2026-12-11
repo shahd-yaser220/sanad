@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سند — تقديم حالة</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- الهيدر -->
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><i></i> سند.</a>
+      <nav class="nav" id="nav"></nav>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <div class="page-title">
+    <div class="crumbs">الرئيسية / حساب الحالة / تقديم حالة</div>
+    <h1>تقديم حالتك للتوثيق</h1>
+    <p>ارفع بياناتك ومستنداتك أونلاين. كل خطوات المراجعة بتحصل عن بُعد: فحص المستندات، تحقق بمكالمة فيديو، وبعدها موافقة اللجنة.</p>
+  </div>
+
+  <div class="submit-layout">
+    <div>
+
+      <div class="ok-banner" id="sentBanner" hidden>
+        <b>تم استلام طلبك ✓</b>
+        <p id="sentText">طلبك قيد فحص المستندات أونلاين. المراجعة أونلاين والنتيجة بتظهر في حسابك على المنصة.</p>
+      </div>
+
+      <div class="panel">
+        <div class="profile">
+          <span class="avatar-big" id="accInitials">؟</span>
+          <div class="profile-info">
+            <b id="accName">زائر</b>
+            <span id="accEmail">لم تسجّل الدخول بحساب حالة</span>
+          </div>
+          <a class="btn btn-light" id="accAction" href="auth.html" style="margin-inline-start:auto">إنشاء حساب حالة</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>خطوات التوثيق — كلها أونلاين</h3>
+        <div class="vsteps" id="vsteps">
+          <div class="vstep" data-step="1"><b>01</b><h4>تقديم الحالة</h4><p>ترفع بياناتك ومستنداتك أونلاين.</p></div>
+          <div class="vstep" data-step="2"><b>02</b><h4>فحص المستندات</h4><p>مراجع يطابق الهوية والقيد الدراسي والدخل مع الأوراق.</p></div>
+          <div class="vstep" data-step="3"><b>03</b><h4>تحقق بمكالمة فيديو</h4><p>مكالمة فيديو للتأكد من العنوان والظروف.</p></div>
+          <div class="vstep" data-step="4"><b>04</b><h4>موافقة اللجنة</h4><p>ثلاثة مراجعين يوافقوا على المبلغ وتُنشر الحالة.</p></div>
+        </div>
+      </div>
+
+      <form class="panel" id="caseForm" novalidate>
+        <h3>بيانات الحالة</h3>
+        <div class="form-row">
+          <div class="field"><label for="caseTitle">عنوان الحالة</label><input id="caseTitle" type="text" placeholder="مثال: مصاريف الترم الثاني لطالب هندسة"></div>
+          <div class="field"><label for="caseOrg">الجامعة أو الجهة</label><input id="caseOrg" type="text" placeholder="مثال: جامعة المنصورة — كلية الهندسة"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="caseCategory">الفئة</label>
+            <select id="caseCategory">
+              <option value="رسوم دراسية">رسوم دراسية</option>
+              <option value="علاج">علاج</option>
+              <option value="سكن">سكن</option>
+              <option value="تطوع">تطوّع</option>
+            </select>
+          </div>
+          <div class="field"><label for="caseAmount">المبلغ المطلوب (ج.م)</label><input id="caseAmount" type="number" min="500" step="100" placeholder="18000"></div>
+        </div>
+        <div class="field"><label for="caseStory">وصف الحالة</label><textarea id="caseStory" placeholder="اكتب ظروف الحالة والمصاريف المطلوبة بالتفصيل."></textarea></div>
+
+        <h3 style="margin-top:10px">المستندات والأوراق</h3>
+        <label class="drop" id="drop">
+          <input type="file" id="docs" multiple accept="image/*,.pdf,.doc,.docx">
+          <b>ارفع مستنداتك من هنا</b>
+          <span>صور أو PDF — تقدر تختار أكثر من ملف في المرة الواحدة</span>
+        </label>
+        <div class="doc-list" id="docList"></div>
+        <p class="error" id="formError"></p>
+        <button class="btn btn-gold" type="submit" id="submitBtn">إرسال الطلب للمراجعة</button>
+      </form>
+
+    </div>
+
+    <aside>
+      <div class="side-card">
+        <h3>المستندات المطلوبة</h3>
+        <ul class="req">
+          <li>صورة بطاقة الرقم القومي</li>
+          <li>قيد دراسي أو إثبات التسجيل</li>
+          <li>إثبات دخل الأسرة</li>
+          <li>فاتورة أو مستند المصاريف</li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <h3>المراجعة أونلاين</h3>
+        <p>التحقق بيتم بمكالمة فيديو مع الطالب أو الأسرة، ومراجعة المستندات بتتم على المنصة.</p>
+      </div>
+      <div class="side-card">
+        <h3>محتاج مساعدة؟</h3>
+        <p>لو ملف من المستندات مش جاهز، ارفع اللي عندك واذكر الباقي في وصف الحالة.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="footer"><b>سند</b> — منصة عطاء موثّق</div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/submit.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+node_modules/
+sanad.db
+sanad.db-journal
+.DS_Store

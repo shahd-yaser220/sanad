@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سند — صفحة الحالة</title>
+  <script>
+    // التصفح محتاج تسجيل دخول: الزائر يتحول على صفحة الدخول، وبعد ما يسجل يرجع لنفس الصفحة
+    (function () {
+      var s = null;
+      try { s = JSON.parse(localStorage.getItem('sanadSession')); } catch (e) { s = null; }
+      if (!s) {
+        var next = location.pathname.split('/').pop() + location.search;
+        location.replace('auth.html?next=' + encodeURIComponent(next) + '&need=1');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- الهيدر -->
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><i></i> سند.</a>
+      <nav class="nav" id="nav"></nav>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <div class="case-layout">
+    <div class="case-main">
+      <div class="crumbs" id="crumb"></div>
+      <div class="tags" id="tags" style="margin-top:12px"></div>
+      <h1 id="title"></h1>
+      <div class="meta" id="place"></div>
+      <div class="avatar case-hero"><span id="initials"></span><span class="badge">✓ تم فحص المستندات والتحقق بمكالمة فيديو</span></div>
+      <div class="panel"><h3>الموقف</h3><p id="story"></p></div>
+      <div class="panel"><h3>ما يغطيه المبلغ</h3><div id="budget"></div></div>
+    </div>
+    <aside class="donate-box">
+      <div class="big" id="raised"></div>
+      <div class="meta" id="goal"></div>
+      <div class="bar"><span id="bar"></span></div>
+      <div class="mini-stats">
+        <div><b id="donors"></b><span>متبرعاً</span></div>
+        <div><b id="days"></b><span>أيام متبقية</span></div>
+        <div><b id="left"></b><span>المتبقي</span></div>
+      </div>
+      <div class="amounts" id="amountsRow">
+        <button class="amount" data-v="250">250 ج.م</button>
+        <button class="amount" data-v="500">500 ج.م</button>
+        <button class="amount on" data-v="1000">1,000 ج.م</button>
+      </div>
+      <div class="field" id="customField"><input type="number" id="custom" min="20" placeholder="مبلغ آخر (ج.م)"></div>
+      <a class="btn btn-gold btn-block" id="donateBtn" href="donate.html">تبرّع</a>
+      <div class="note">لا تأخذ سند أي رسوم من التبرعات. تُحمَّل المنصة رسوم البطاقة بوابتها.</div>
+    </aside>
+  </div>
+  <div class="footer"><b>سند</b> — منصة عطاء موثّق</div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/case.js"></script>
+</body>
+</html>

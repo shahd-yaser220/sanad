@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سند — الحالات</title>
+  <script>
+    // التصفح محتاج تسجيل دخول: الزائر يتحول على صفحة الدخول، وبعد ما يسجل يرجع لنفس الصفحة
+    (function () {
+      var s = null;
+      try { s = JSON.parse(localStorage.getItem('sanadSession')); } catch (e) { s = null; }
+      if (!s) {
+        var next = location.pathname.split('/').pop() + location.search;
+        location.replace('auth.html?next=' + encodeURIComponent(next) + '&need=1');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- الهيدر -->
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><i></i> سند.</a>
+      <nav class="nav" id="nav"></nav>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <div class="page-title">
+    <div class="crumbs">الرئيسية / الحالات</div>
+    <h1>تصفّح الحالات الموثّقة</h1>
+    <p>كل حالة في هذه الصفحة اجتازت فحص المستندات والتحقق بمكالمة فيديو وموافقة اللجنة.</p>
+  </div>
+  <div class="cases-layout">
+    <aside class="filters">
+      <input type="search" id="search" placeholder="ابحث بالحالة أو الجامعة">
+      <h4>الفئة</h4>
+      <label><input type="checkbox" class="cat" value="رسوم دراسية"> رسوم دراسية</label>
+      <label><input type="checkbox" class="cat" value="علاج"> علاج</label>
+      <label><input type="checkbox" class="cat" value="سكن"> سكن</label>
+      <label><input type="checkbox" class="cat" value="تطوع"> تطوّع</label>
+    </aside>
+    <div>
+      <div class="list-top">
+        <span id="count"></span>
+        <select id="sort"><option value="">ترتيب: الأكثر استعجالاً</option><option value="urgent">الأقل أياماً متبقية</option><option value="least">الأقل تمويلاً</option></select>
+      </div>
+      <div id="list"></div>
+    </div>
+  </div>
+  <div class="footer"><b>سند</b> — منصة عطاء موثّق</div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cases.js"></script>
+</body>
+</html>

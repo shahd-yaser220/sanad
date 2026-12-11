@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سند — حالتي</title>
+  <script>
+    // الصفحة دي لحساب الحالة: الزائر يتحول على تسجيل الدخول وبعدها يرجع لنفس الصفحة
+    (function () {
+      var s = null;
+      try { s = JSON.parse(localStorage.getItem('sanadSession')); } catch (e) { s = null; }
+      if (!s) {
+        var next = location.pathname.split('/').pop() + location.search;
+        location.replace('auth.html?next=' + encodeURIComponent(next) + '&need=1');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- الهيدر -->
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><i></i> سند.</a>
+      <nav class="nav" id="nav"></nav>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <div class="page-title">
+    <div class="crumbs">الرئيسية / حساب الحالة / حالتي</div>
+    <h1>حالتي</h1>
+    <p>تابع طلبك من لحظة الاستلام لحد النتيجة. المراجعة كلها أونلاين، والنتيجة بتظهر هنا في حسابك.</p>
+  </div>
+
+  <div class="mycase" id="mycaseBody"></div>
+
+  <div class="footer"><b>سند</b> — منصة عطاء موثّق</div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/mycase.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سند — تأكيد التبرع</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- الهيدر -->
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><i></i> سند.</a>
+      <nav class="nav" id="nav"></nav>
+      <div class="header-actions" id="headerActions"></div>
+    </div>
+  </header>
+
+  <div class="steps-bar">
+    <span><span class="dot">1</span>المبلغ</span><hr>
+    <span><span class="dot">2</span>الدفع</span><hr>
+    <span class="on"><span class="dot">3</span>التأكيد</span>
+  </div>
+  <div class="confirm">
+    <h1 id="thanks"></h1>
+    <p>تم تأكيد تبرعك وتم إخطار مسؤول الحالة. شكراً لأنك تصنع فرقاً حقيقياً.</p>
+    <div class="receipt">
+      <div class="top"><div>الإيصال<b id="receiptNo"></b></div><div>التاريخ<b id="date"></b></div></div>
+      <div class="row"><span>الحالة</span><b id="caseName"></b></div>
+      <div class="row"><span>رسوم التحويل (تتحمّلها أنت)</span><b id="fee"></b></div>
+      <div class="row"><span>الواصل إلى الحالة</span><b id="amount"></b></div>
+      <div class="total"><span>الإجمالي المحصّل</span><strong id="total"></strong></div>
+    </div>
+    <div class="confirm-buttons">
+      <a class="btn" id="trackLink" href="case.html">تتبّع هذه الحالة ←</a>
+      <button class="btn btn-light" id="printBtn">تنزيل الإيصال</button>
+      <a class="btn btn-light" href="cases.html">العودة إلى الحالات</a>
+    </div>
+    <p class="meta" id="sentTo" style="margin-top:14px"></p>
+  </div>
+  <div class="footer"><b>سند</b> — منصة عطاء موثّق</div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/confirm.js"></script>
+</body>
+</html>

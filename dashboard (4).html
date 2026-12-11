@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سند — حساب المتبرع</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="dash">
+    <aside class="sidebar">
+      <a class="logo" href="index.html"><i></i> سند.</a>
+      <h5>المتبرع</h5>
+      <a class="active" href="dashboard.html">حسابي</a>
+      <a href="dashboard.html#donations">تبرعاتي</a>
+      <a href="dashboard.html#myCases">الحالات التي أدعمها <em id="sideCasesCount">0</em></a>
+      <a href="dashboard.html#donations">الإيصالات <em id="sideReceipts">0</em></a>
+      <h5>الحساب</h5>
+      <a href="dashboard.html#account">بياناتي</a>
+      <a href="index.html">العودة إلى الموقع</a>
+      <a href="#" id="logoutBtn">تسجيل الخروج</a>
+    </aside>
+    <main class="dash-main">
+      <div class="topbar">
+        <input type="search" placeholder="ابحث في التبرعات أو الإيصالات">
+        <a class="btn" href="cases.html">♡ تبرّع مرة أخرى</a>
+      </div>
+      <h1 id="greet">أهلاً بعودتك</h1>
+      <p class="dash-sub" id="greetSub">هذا ما حققه عطاؤك هذا الشهر، 28 نوفمبر 2026</p>
+
+      <!-- بيانات الحساب -->
+      <div class="panel" id="account">
+        <div class="profile">
+          <span class="avatar-big" id="accInitials">ند</span>
+          <div class="profile-info">
+            <b id="accName">ندى عبد العزيز</b>
+            <span id="accEmail">nada.a@example.com</span>
+          </div>
+          <a class="btn btn-light" href="auth.html" style="margin-inline-start:auto">تبديل الحساب</a>
+        </div>
+        <h3 style="margin:16px 0 0;font-size:.95rem">الحالات التي تبرعت لها</h3>
+        <div class="chips" id="myCases"></div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><span>إجمالي ما تبرعت به</span><strong id="total"></strong><small>منذ البداية</small></div>
+        <div class="kpi"><span>الحالات المدعومة</span><strong id="casesCount"></strong><small>موثّقة</small></div>
+        <div class="kpi"><span>التعهد الشهري</span><strong id="monthly"></strong><small>الخصم القادم 1 ديسمبر</small></div>
+        <div class="kpi"><span>الإيصالات</span><strong id="receiptCount"></strong><small>كلها مناسبة للتسوية</small></div>
+      </div>
+      <div class="dash-grid">
+        <div class="panel">
+          <h3>عطاؤك في آخر ستة أشهر</h3>
+          <div class="chart" id="chart"></div>
+          <div class="chart-labels" id="labels"></div>
+        </div>
+        <div class="panel"><h3>حالات تدعمها</h3><div id="mini"></div></div>
+      </div>
+      <div class="panel" id="donations">
+        <h3>أحدث التبرعات</h3>
+        <table class="table">
+          <thead><tr><th>التاريخ</th><th>الحالة</th><th>الطريقة</th><th>المبلغ</th><th>الإيصال</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
